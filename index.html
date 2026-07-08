@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BINA RUPA — Studio Desain & Konstruksi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8;
+    --surface:#F0F0EE;
+    --line:#DEDDD8;
+    --ink:#14171A;
+    --ink-soft:#6B6F76;
+    --blue:#1F3D5C;
+    --blue-soft:#4A6B87;
+    --blue-tint:#E7EDF1;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--blue-soft);
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--blue);color:var(--paper);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:transparent;
+    border-bottom:1px solid transparent;
+    transition:background .35s, border-color .35s;
+  }
+  header.solid{
+    background:rgba(250,250,248,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;max-width:1180px;margin:0 auto;
+  }
+  .logo{font-size:1.05rem;font-weight:700;letter-spacing:0.02em;display:flex;align-items:center;gap:8px;color:var(--paper);transition:color .35s;}
+  header.solid .logo{color:var(--ink);}
+  .logo .dot{width:7px;height:7px;background:var(--blue-soft);display:inline-block;border-radius:1px;transform:rotate(45deg);transition:background .35s;}
+  header.solid .logo .dot{background:var(--blue);}
+  .navlinks{display:flex;gap:36px;align-items:center;}
+  .navlinks a{font-size:0.9rem;color:rgba(250,250,248,0.85);transition:color .2s;position:relative;}
+  header.solid .navlinks a{color:var(--ink-soft);}
+  .navlinks a:hover{color:var(--paper);}
+  header.solid .navlinks a:hover{color:var(--ink);}
+  .navlinks a.cta{
+    color:var(--paper);border:1px solid rgba(250,250,248,0.6);padding:9px 18px;border-radius:var(--radius);
+    font-size:0.85rem;
+  }
+  header.solid .navlinks a.cta{color:var(--ink);border-color:var(--ink);}
+  .navlinks a.cta:hover{background:var(--paper);color:var(--ink);}
+  header.solid .navlinks a.cta:hover{background:var(--ink);color:var(--paper);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:22px;height:2px;background:var(--paper);}
+  header.solid .burger span{background:var(--ink);}
+  .navlinks.open{background:var(--paper) !important;}
+  .navlinks.open a{color:var(--ink) !important;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;height:100vh;min-height:640px;
+    display:flex;align-items:flex-end;
+    overflow:hidden;color:var(--paper);
+  }
+  .hero-slides{position:absolute;inset:0;z-index:0;}
+  .hero-slide{
+    position:absolute;inset:0;opacity:0;
+    transition:opacity 1.4s ease;
+    background-size:cover;background-position:center;
+  }
+  .hero-slide.active{opacity:1;}
+  /* PLACEHOLDER duotone treatments — replace each background-image below with
+     url('foto-proyek-anda.jpg') and keep the gradient overlay for brand consistency */
+  .hero-slide.s1{background-image:linear-gradient(160deg, rgba(20,30,38,0.28), rgba(31,61,92,0.42)), url('photos/villa-tegal-sari.jpg');}
+  .hero-slide.s2{background-image:linear-gradient(160deg, rgba(20,30,38,0.28), rgba(31,61,92,0.42)), url('photos/kanaya-coffee-house.jpg');}
+
+  .hero-scrim{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top, rgba(14,17,20,0.92) 0%, rgba(14,17,20,0.45) 42%, rgba(14,17,20,0.05) 68%, rgba(14,17,20,0.25) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:2;width:100%;
+    padding:0 32px 72px;max-width:1180px;margin:0 auto;
+  }
+  .hero-eyebrow{
+    display:flex;align-items:center;gap:10px;margin-bottom:20px;
+  }
+  .hero-eyebrow .line{width:32px;height:1px;background:var(--blue-soft);}
+  .hero-eyebrow .mono{color:rgba(250,250,248,0.75);}
+  .hero-content h1{
+    font-size:clamp(2.2rem, 5vw, 3.8rem);
+    line-height:1.06;margin-bottom:20px;max-width:780px;
+  }
+  .hero-content h1 em{font-style:normal;color:#9FC1D6;}
+  .hero-content p{
+    font-size:1.02rem;color:rgba(250,250,248,0.78);max-width:460px;margin-bottom:32px;
+  }
+  .hero-ctas{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:44px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:var(--radius);font-size:0.92rem;font-weight:500;
+    transition:all .2s;
+  }
+  .btn-primary{background:var(--paper);color:var(--ink);}
+  .btn-primary:hover{background:#E3E2DC;}
+  .btn-ghost{border:1px solid rgba(250,250,248,0.55);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--paper);background:rgba(250,250,248,0.08);}
+
+  /* caption + slide index, styled like a photo/drawing annotation */
+  .hero-footer{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-top:1px solid rgba(250,250,248,0.25);padding-top:20px;flex-wrap:wrap;gap:16px;
+  }
+  .hero-caption{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap;}
+  .hero-caption .proj-name{font-family:'Space Grotesk';font-size:1.05rem;font-weight:600;}
+  .hero-caption span.mono{color:rgba(250,250,248,0.7);}
+  .hero-dots{display:flex;gap:10px;align-items:center;}
+  .hero-dot{
+    width:26px;height:2px;background:rgba(250,250,248,0.35);border:none;cursor:pointer;padding:0;
+    transition:background .3s;
+  }
+  .hero-dot.active{background:var(--paper);}
+  .scroll-cue{
+    position:absolute;bottom:22px;right:32px;z-index:2;
+    writing-mode:vertical-rl;font-family:'JetBrains Mono';font-size:0.65rem;
+    letter-spacing:0.1em;color:rgba(250,250,248,0.6);display:flex;align-items:center;gap:8px;
+  }
+  .scroll-cue::after{content:"";width:1px;height:34px;background:rgba(250,250,248,0.4);}
+
+  /* ---------- MEASURE STRIP ---------- */
+  .measure-strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:22px 0;
+  }
+  .measure-strip .wrap{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;
+  }
+  .measure-item{display:flex;flex-direction:column;gap:6px;}
+  .measure-item .num{font-family:'Space Grotesk';font-size:1.6rem;font-weight:600;}
+  .measure-item .num .unit{font-size:0.95rem;color:var(--blue-soft);font-weight:500;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:120px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+    margin-bottom:64px;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);max-width:560px;}
+  .section-head .desc{max-width:320px;color:var(--ink-soft);font-size:0.95rem;padding-bottom:6px;}
+
+  /* ---------- SERVICES ---------- */
+  .services{
+    border-top:1px solid var(--line);
+  }
+  .svc-row{
+    display:grid;grid-template-columns:60px 1fr 1fr 90px;gap:24px;
+    align-items:center;padding:30px 0;border-bottom:1px solid var(--line);
+    transition:background .25s;
+  }
+  .svc-row:hover{background:var(--blue-tint);}
+  .svc-row:hover .svc-arrow{transform:translateX(6px);opacity:1;}
+  .svc-index{font-family:'JetBrains Mono';color:var(--ink-soft);font-size:0.85rem;}
+  .svc-title{font-family:'Space Grotesk';font-size:1.25rem;font-weight:600;}
+  .svc-desc{color:var(--ink-soft);font-size:0.92rem;}
+  .svc-arrow{justify-self:end;opacity:0.4;transition:all .25s;color:var(--blue);}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--ink);color:var(--paper);}
+  .process .section-head h2{color:var(--paper);}
+  .process .section-head .desc{color:#9AA0A8;}
+  .proc-track{
+    position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  }
+  .proc-track::before{
+    content:"";position:absolute;top:11px;left:0;right:0;height:1px;background:#3A3F45;
+  }
+  .proc-step{position:relative;padding-right:20px;}
+  .proc-dot{
+    width:11px;height:11px;border:2px solid var(--paper);background:var(--ink);
+    border-radius:50%;margin-bottom:26px;position:relative;z-index:2;
+  }
+  .proc-step.active .proc-dot{background:var(--blue-soft);border-color:var(--blue-soft);}
+  .proc-phase{font-family:'JetBrains Mono';font-size:0.68rem;color:#7C8892;margin-bottom:10px;letter-spacing:0.05em;}
+  .proc-step h3{font-size:1.05rem;margin-bottom:10px;line-height:1.25;}
+  .proc-step p{font-size:0.84rem;color:#9AA0A8;}
+
+  /* ---------- PORTFOLIO ---------- */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);}
+  .proj-card{
+    position:relative;background:var(--surface);aspect-ratio:4/3;overflow:hidden;
+    cursor:pointer;
+  }
+  .proj-card .proj-visual{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg, var(--surface), #E3E2DC);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .proj-card svg{width:60%;opacity:0.5;transition:opacity .4s, transform .4s;}
+  .proj-card:hover svg{opacity:0.8;transform:scale(1.03);}
+  .proj-overlay{
+    position:absolute;inset:0;padding:26px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    background:linear-gradient(to top, rgba(31,61,92,0.94) 0%, rgba(31,61,92,0.0) 65%);
+    opacity:0;transition:opacity .35s;color:var(--paper);
+  }
+  .proj-card:hover .proj-overlay{opacity:1;}
+  .proj-overlay h3{font-size:1.15rem;margin-bottom:8px;}
+  .proj-specs{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;}
+  .proj-specs span{font-family:'JetBrains Mono';font-size:0.68rem;color:#D7E0E8;border-left:2px solid var(--blue-soft);padding-left:8px;}
+  .proj-tag{
+    position:absolute;top:18px;left:18px;font-family:'JetBrains Mono';font-size:0.65rem;
+    background:var(--paper);padding:5px 9px;color:var(--blue);letter-spacing:0.04em;
+  }
+
+  /* ---------- WHY PARTNERSHIP ---------- */
+  .why{border-top:1px solid var(--line);}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .why-diagram{border:1px solid var(--line);background:var(--surface);padding:40px;position:relative;}
+  .why-diagram svg{width:100%;height:auto;}
+  .why-list{display:flex;flex-direction:column;gap:28px;}
+  .why-item{display:flex;gap:18px;}
+  .why-item .mono{min-width:38px;padding-top:3px;}
+  .why-item h4{font-family:'Space Grotesk';font-size:1.05rem;margin-bottom:6px;}
+  .why-item p{color:var(--ink-soft);font-size:0.9rem;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--surface);border-top:1px solid var(--line);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+  .contact h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:20px;max-width:420px;}
+  .contact > .wrap > .contact-grid > div:first-child p{color:var(--ink-soft);margin-bottom:36px;max-width:400px;}
+  .contact-detail{display:flex;flex-direction:column;gap:4px;margin-bottom:26px;}
+  .contact-detail .mono{color:var(--blue-soft);}
+  .contact-detail div{font-size:1rem;}
+  .form-field{margin-bottom:20px;}
+  .form-field label{display:block;font-size:0.8rem;color:var(--ink-soft);margin-bottom:8px;font-family:'JetBrains Mono';letter-spacing:0.04em;}
+  .form-field input,.form-field select,.form-field textarea{
+    width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+    padding:10px 2px;font-family:'Inter';font-size:0.95rem;color:var(--ink);
+    outline:none;transition:border-color .2s;
+  }
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--blue);}
+  .form-field textarea{resize:vertical;min-height:80px;}
+  .submit-btn{
+    background:var(--ink);color:var(--paper);border:none;padding:14px 30px;
+    font-family:'Inter';font-size:0.92rem;cursor:pointer;border-radius:var(--radius);margin-top:8px;
+    transition:background .2s;
+  }
+  .submit-btn:hover{background:var(--blue);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .foot-links{display:flex;gap:28px;}
+  footer a{color:var(--ink-soft);font-size:0.85rem;}
+  footer a:hover{color:var(--ink);}
+  footer .copy{font-size:0.8rem;color:var(--ink-soft);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .draw-path{animation:none;stroke-dashoffset:0;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .hero-content h1{font-size:clamp(1.9rem,7vw,2.6rem);}
+    .hero-footer{flex-direction:column;align-items:flex-start;}
+    .scroll-cue{display:none;}
+    .navlinks{
+      position:fixed;top:69px;left:0;right:0;background:var(--paper);
+      flex-direction:column;padding:24px 32px;border-bottom:1px solid var(--line);
+      gap:20px;transform:translateY(-140%);transition:transform .3s;
+    }
+    .navlinks.open{transform:translateY(0);}
+    .burger{display:flex;}
+    .measure-strip .wrap{flex-direction:column;gap:18px;}
+    .svc-row{grid-template-columns:36px 1fr 30px;}
+    .svc-desc{display:none;}
+    .proc-track{grid-template-columns:1fr;gap:34px;}
+    .proc-track::before{display:none;}
+    .grid-2{grid-template-columns:1fr;}
+    .why-grid,.contact-grid{grid-template-columns:1fr;gap:40px;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="logo"><span class="dot"></span>BINA RUPA</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#layanan">Layanan</a>
+      <a href="#proses">Proses</a>
+      <a href="#karya">Karya</a>
+      <a href="#kenapa">Kenapa Kami</a>
+      <a href="#kontak" class="cta">Mulai Proyek</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <!--
+    GANTI FOTO PROYEK DI SINI:
+    Ganti setiap background-image di CSS .hero-slide.s1/.s2/.s3/.s4 dengan:
+    background-image: linear-gradient(to top, rgba(14,17,20,.15), rgba(14,17,20,0) 55%), url('foto-anda.jpg');
+    Gradasi gelap tetap dipertahankan supaya teks & nav tetap terbaca.
+  -->
+  <div class="hero-slides">
+    <div class="hero-slide s1 active" data-name="Villa Tegal Sari" data-loc="Ubud, Bali" data-year="2023"></div>
+    <div class="hero-slide s2" data-name="Kanaya Retreat Suite" data-loc="Canggu, Bali" data-year="2024"></div>
+  </div>
+  <div class="hero-scrim"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="line"></span><span class="mono">Desain &amp; Konstruksi — Bali</span></div>
+    <h1>Dari sketsa awal<br>sampai <em>serah&nbsp;terima</em>.</h1>
+    <p>Kami menggabungkan studio desain dan tim konstruksi dalam satu kemitraan — satu penanggung jawab, satu alur kerja, dari konsep sampai bangunan berdiri.</p>
+    <div class="hero-ctas">
+      <a href="#kontak" class="btn btn-primary">Diskusikan Proyek Anda</a>
+      <a href="#karya" class="btn btn-ghost">Lihat Semua Karya</a>
+    </div>
+    <div class="hero-footer">
+      <div class="hero-caption">
+        <span class="proj-name" id="heroProjName">Villa Tegal Sari</span>
+        <span class="mono" id="heroProjLoc">Ubud, Bali</span>
+        <span class="mono" id="heroProjYear">2023</span>
+      </div>
+      <div class="hero-dots" id="heroDots">
+        <button class="hero-dot active" data-i="0" aria-label="Proyek 1"></button>
+        <button class="hero-dot" data-i="1" aria-label="Proyek 2"></button>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<div class="measure-strip">
+  <div class="wrap">
+    <div class="measure-item"><div class="num">40<span class="unit">+</span></div><div class="mono">Proyek Diselesaikan</div></div>
+    <div class="measure-item"><div class="num">8<span class="unit">thn</span></div><div class="mono">Pengalaman Studio</div></div>
+    <div class="measure-item"><div class="num">12.000<span class="unit">m²</span></div><div class="mono">Total Luas Dibangun</div></div>
+    <div class="measure-item"><div class="num">1<span class="unit">tim</span></div><div class="mono">Desain + Konstruksi</div></div>
+  </div>
+</div>
+
+<section class="services" id="layanan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Satu tim, dari gambar kerja sampai bangunan jadi.</h2>
+      <div class="desc mono">Layanan / 04</div>
+    </div>
+
+    <div class="svc-row reveal">
+      <span class="svc-index">01</span>
+      <span class="svc-title">Desain Arsitektur</span>
+      <span class="svc-desc">Konsep, skematik, hingga gambar kerja lengkap untuk hunian dan properti komersial.</span>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc-row reveal">
+      <span class="svc-index">02</span>
+      <span class="svc-title">Desain Interior</span>
+      <span class="svc-desc">Perencanaan ruang, material, dan furnitur yang selaras dengan arsitektur bangunan.</span>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc-row reveal">
+      <span class="svc-index">03</span>
+      <span class="svc-title">Konstruksi &amp; Manajemen Proyek</span>
+      <span class="svc-desc">Pelaksanaan lapangan, pengawasan mutu, dan kendali jadwal hingga serah terima.</span>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc-row reveal">
+      <span class="svc-index">04</span>
+      <span class="svc-title">Renovasi &amp; Perluasan</span>
+      <span class="svc-desc">Penyesuaian bangunan eksisting, termasuk perizinan dan penyesuaian struktur.</span>
+      <span class="svc-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="proses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Alur kerja kami, dari kontrak sampai kunci diserahkan.</h2>
+      <div class="desc mono">Proses / 5 Fase</div>
+    </div>
+    <div class="proc-track">
+      <div class="proc-step active reveal">
+        <div class="proc-dot"></div>
+        <div class="proc-phase">Fase 01</div>
+        <h3>Konsultasi &amp; Programming</h3>
+        <p>Menetapkan kebutuhan, anggaran, dan batasan lahan.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-dot"></div>
+        <div class="proc-phase">Fase 02</div>
+        <h3>Desain Skematik</h3>
+        <p>Konsep denah dan tampilan awal untuk disetujui bersama.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-dot"></div>
+        <div class="proc-phase">Fase 03</div>
+        <h3>DED &amp; RAB</h3>
+        <p>Gambar kerja detail dan rincian anggaran biaya.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-dot"></div>
+        <div class="proc-phase">Fase 04</div>
+        <h3>Konstruksi</h3>
+        <p>Pelaksanaan di lapangan dengan pengawasan berkala.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-dot"></div>
+        <div class="proc-phase">Fase 05</div>
+        <h3>Serah Terima</h3>
+        <p>Pemeriksaan akhir dan penyerahan bangunan siap huni.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="karya">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Karya terpilih dari studio kami.</h2>
+      <div class="desc mono">Karya / Bali, Indonesia</div>
+    </div>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="proj-card">
+      <span class="proj-tag">Hunian</span>
+      <div class="proj-visual">
+        <svg viewBox="0 0 200 140" fill="none"><path d="M20 110 L20 70 L100 30 L180 70 L180 110 Z" stroke="#1F3D5C" stroke-width="1.6"/><line x1="20" y1="110" x2="180" y2="110" stroke="#1F3D5C" stroke-width="1.6"/></svg>
+      </div>
+      <div class="proj-overlay">
+        <h3>Villa Tegal Sari</h3>
+        <div class="proj-specs">
+          <span>Ubud, Bali</span><span>320 m²</span><span>2023</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-tag">Komersial</span>
+      <div class="proj-visual">
+        <svg viewBox="0 0 200 140" fill="none"><rect x="30" y="30" width="140" height="80" stroke="#1F3D5C" stroke-width="1.6"/><line x1="30" y1="70" x2="170" y2="70" stroke="#1F3D5C" stroke-width="1.2"/></svg>
+      </div>
+      <div class="proj-overlay">
+        <h3>Kanaya Coffee House</h3>
+        <div class="proj-specs">
+          <span>Canggu, Bali</span><span>210 m²</span><span>2022</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-tag">Hunian</span>
+      <div class="proj-visual">
+        <svg viewBox="0 0 200 140" fill="none"><path d="M20 100 L20 60 L60 60 L60 30 L140 30 L140 60 L180 60 L180 100 Z" stroke="#1F3D5C" stroke-width="1.6"/></svg>
+      </div>
+      <div class="proj-overlay">
+        <h3>Rumah Batu Belah</h3>
+        <div class="proj-specs">
+          <span>Sanur, Bali</span><span>410 m²</span><span>2024</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-tag">Renovasi</span>
+      <div class="proj-visual">
+        <svg viewBox="0 0 200 140" fill="none"><rect x="40" y="40" width="120" height="70" stroke="#1F3D5C" stroke-width="1.6" stroke-dasharray="6 4"/></svg>
+      </div>
+      <div class="proj-overlay">
+        <h3>Griya Sawah Kaja</h3>
+        <div class="proj-specs">
+          <span>Tabanan, Bali</span><span>180 m²</span><span>2023</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="kenapa">
+  <div class="wrap why-grid">
+    <div class="why-list reveal">
+      <h2 style="margin-bottom:12px;">Kenapa desain dan konstruksi satu atap?</h2>
+      <div class="why-item">
+        <span class="mono">01</span>
+        <div><h4>Satu penanggung jawab</h4><p>Tidak ada lempar tanggung jawab antara desainer dan kontraktor — kami yang menjamin hasil akhir sesuai gambar.</p></div>
+      </div>
+      <div class="why-item">
+        <span class="mono">02</span>
+        <div><h4>Anggaran lebih terkendali</h4><p>RAB disusun oleh tim yang sama dengan yang membangun, sehingga estimasi biaya lebih realistis.</p></div>
+      </div>
+      <div class="why-item">
+        <span class="mono">03</span>
+        <div><h4>Keputusan lebih cepat</h4><p>Perubahan desain di lapangan bisa langsung dievaluasi tanpa menunggu koordinasi pihak ketiga.</p></div>
+      </div>
+    </div>
+    <div class="why-diagram reveal">
+      <svg viewBox="0 0 320 220" fill="none">
+        <rect x="20" y="30" width="120" height="60" stroke="#1F3D5C" stroke-width="1.4"/>
+        <text x="80" y="65" text-anchor="middle" fill="#1F3D5C" font-size="12" font-family="Space Grotesk">DESAIN</text>
+        <rect x="180" y="30" width="120" height="60" stroke="#1F3D5C" stroke-width="1.4"/>
+        <text x="240" y="65" text-anchor="middle" fill="#1F3D5C" font-size="12" font-family="Space Grotesk">KONSTRUKSI</text>
+        <line x1="140" y1="60" x2="180" y2="60" stroke="#4A6B87" stroke-width="1.4"/>
+        <rect x="90" y="140" width="140" height="60" stroke="#1F3D5C" stroke-width="2"/>
+        <text x="160" y="175" text-anchor="middle" fill="#1F3D5C" font-size="12" font-family="Space Grotesk">BINA RUPA</text>
+        <line x1="80" y1="90" x2="150" y2="140" stroke="#4A6B87" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <line x1="240" y1="90" x2="170" y2="140" stroke="#4A6B87" stroke-width="1.2" stroke-dasharray="4 3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Ceritakan rencana bangunan Anda.</h2>
+      <p>Kami akan menghubungi Anda dalam 1×24 jam untuk menjadwalkan konsultasi awal, tanpa biaya.</p>
+      <div class="contact-detail">
+        <span class="mono">Studio</span>
+        <div>Bali, Indonesia</div>
+      </div>
+      <div class="contact-detail">
+        <span class="mono">Email</span>
+        <div>hello@binarupa.studio</div>
+      </div>
+      <div class="contact-detail">
+        <span class="mono">WhatsApp</span>
+        <div>+62 812-0000-0000</div>
+      </div>
+    </div>
+    <form onsubmit="return false;">
+      <div class="form-field">
+        <label>Nama</label>
+        <input type="text" placeholder="Nama lengkap" required>
+      </div>
+      <div class="form-field">
+        <label>Kontak</label>
+        <input type="text" placeholder="Email atau nomor WhatsApp" required>
+      </div>
+      <div class="form-field">
+        <label>Jenis Proyek</label>
+        <select>
+          <option>Hunian Baru</option>
+          <option>Renovasi</option>
+          <option>Properti Komersial</option>
+          <option>Belum Yakin</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Ceritakan Rencana Anda</label>
+        <textarea placeholder="Lokasi, perkiraan luas, dan timeline yang diinginkan"></textarea>
+      </div>
+      <button class="submit-btn" type="submit">Kirim Permintaan</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>BINA RUPA</div>
+    <div class="foot-links">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <div class="copy">© 2026 Bina Rupa Studio.</div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  burger.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* header solid on scroll */
+  const headerEl = document.querySelector('header');
+  const toggleHeader = () => headerEl.classList.toggle('solid', window.scrollY > 60);
+  window.addEventListener('scroll', toggleHeader);
+  toggleHeader();
+
+  /* hero photo slider */
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  const nameEl = document.getElementById('heroProjName');
+  const locEl = document.getElementById('heroProjLoc');
+  const yearEl = document.getElementById('heroProjYear');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let heroIndex = 0, heroTimer;
+
+  function showSlide(i){
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+    const s = slides[i];
+    nameEl.textContent = s.dataset.name;
+    locEl.textContent = s.dataset.loc;
+    yearEl.textContent = s.dataset.year;
+    heroIndex = i;
+  }
+  function nextSlide(){ showSlide((heroIndex + 1) % slides.length); }
+  function startAutoplay(){
+    if(reducedMotion) return;
+    clearInterval(heroTimer);
+    heroTimer = setInterval(nextSlide, 5000);
+  }
+  dots.forEach(d => d.addEventListener('click', () => {
+    showSlide(parseInt(d.dataset.i, 10));
+    startAutoplay();
+  }));
+  startAutoplay();
+</script>
+
+</body>
+</html>
